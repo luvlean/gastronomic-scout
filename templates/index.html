@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gastronomic Scout</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <div>
+        <h1 class="logo">🍴 Gastronomic<span>Scout</span></h1>
+        <p class="tagline">Найди идеальное место по настроению</p>
+    </div>
+</header>
+
+<main class="main-layout">
+
+    <aside class="sidebar">
+
+        <section class="search-section">
+            <form id="search-form">
+                <label class="search-label" for="mood-input">Опиши своё настроение</label>
+                <div class="search-row">
+                    <input id="mood-input" type="text" class="search-input"
+                           placeholder="романтика, уют, быстро…" autocomplete="off"/>
+                    <button type="submit" class="search-btn">Найти</button>
+                </div>
+            </form>
+            <p id="result-count" class="result-count"></p>
+        </section>
+
+        <section class="chips-section">
+            <p class="chips-label">Быстрый выбор</p>
+            <div id="mood-chips"></div>
+        </section>
+
+        <div id="loading">⏳ Ищем…</div>
+
+        <section id="results-container" class="results-section"></section>
+
+    </aside>
+
+    <div id="map" class="map-container"></div>
+
+</main>
+
+<div id="notification"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
